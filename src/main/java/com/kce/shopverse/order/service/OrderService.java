@@ -9,16 +9,15 @@ import com.kce.shopverse.order.model.OrderStatus;
 
 public interface OrderService {
 
-    // ✅ Place order with full logic
     OrderResponse placeOrder(CreateOrderRequest request);
 
     List<Order> getAllOrders();
 
     Order getOrderById(String id);
 
-    List<Order> getOrdersByBuyer(String buyerId);
+    List<Order> getOrdersByBuyer(String buyerEmail);
 
-    List<Order> getOrdersBySeller(String sellerId);
+    List<Order> getOrdersBySeller(String sellerEmail);
 
     Order updateOrderStatus(String id, OrderStatus status);
 

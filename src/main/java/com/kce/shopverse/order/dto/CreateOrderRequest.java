@@ -1,43 +1,62 @@
 package com.kce.shopverse.order.dto;
 
+import java.util.List;
+import com.kce.shopverse.order.model.OrderItem;
+
 public class CreateOrderRequest {
 
-    private String buyerId;
-    private String sellerId;
-    private String productId;
-    private int quantity;
+    private String buyerEmail;
+    private String buyerName;
+    private List<OrderItem> items;   // ✅ MUST MATCH Order model
+    private String address;
+    private double amount;
+    private String paymentMethod;
 
-    public CreateOrderRequest() {}
-
-    public String getBuyerId() {
-        return buyerId;
+    public String getBuyerEmail() {
+        return buyerEmail;
     }
 
-    public void setBuyerId(String buyerId) {
-        this.buyerId = buyerId;
+    public void setBuyerEmail(String buyerEmail) {
+        this.buyerEmail = buyerEmail;
     }
 
-    public String getSellerId() {
-        return sellerId;
+    public String getBuyerName() {
+        return buyerName;
     }
 
-    public void setSellerId(String sellerId) {
-        this.sellerId = sellerId;
+    public void setBuyerName(String buyerName) {
+        this.buyerName = buyerName;
     }
 
-    public String getProductId() {
-        return productId;
+    public List<OrderItem> getItems() {
+        return items;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
+    public void setItems(List<OrderItem> items) {
+        this.items = items;
     }
 
-    public int getQuantity() {
-        return quantity;
+    public String getAddress() {
+        return address;
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
     }
 }

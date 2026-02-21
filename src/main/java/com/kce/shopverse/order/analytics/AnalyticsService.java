@@ -27,7 +27,9 @@ public class AnalyticsService {
         int cancelledOrders = 0;
 
         for (Order order : orders) {
-            totalRevenue += order.getTotalAmount();
+
+            // ✅ FIXED FIELD NAME
+            totalRevenue += order.getAmount();
 
             if (order.getStatus() == OrderStatus.DELIVERED) {
                 completedOrders++;
