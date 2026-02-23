@@ -18,4 +18,5 @@ public class AnalyticsController {
     public OrderAnalytics getAnalytics() {
         return service.getAnalytics();
     }
+    
 }
