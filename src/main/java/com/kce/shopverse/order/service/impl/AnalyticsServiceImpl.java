@@ -15,9 +15,7 @@ public class AnalyticsServiceImpl implements AnalyticsService {
 
     private static final String ANALYTICS_ID = "GLOBAL";
 
-    // 🔥 Singleton Analytics Document
     private OrderAnalytics getOrCreateAnalytics() {
-
         return repository.findById(ANALYTICS_ID)
                 .orElseGet(() -> {
                     OrderAnalytics analytics =
@@ -32,6 +30,8 @@ public class AnalyticsServiceImpl implements AnalyticsService {
         return getOrCreateAnalytics();
     }
 
+    /* ================= NEW ORDER ================= */
+    // 🔥 DO NOT ADD REVENUE HERE
     @Override
     public void recordNewOrder(double amount) {
 
@@ -41,13 +41,11 @@ public class AnalyticsServiceImpl implements AnalyticsService {
                 analytics.getTotalOrders() + 1
         );
 
-        analytics.setTotalRevenue(
-                analytics.getTotalRevenue() + amount
-        );
-
         repository.save(analytics);
     }
 
+    /* ================= ORDER DELIVERED ================= */
+    // 🔥 ADD REVENUE ONLY WHEN DELIVERED
     @Override
     public void recordCompletedOrder(double amount) {
 
@@ -57,9 +55,14 @@ public class AnalyticsServiceImpl implements AnalyticsService {
                 analytics.getCompletedOrders() + 1
         );
 
+        analytics.setTotalRevenue(
+                analytics.getTotalRevenue() + amount
+        );
+
         repository.save(analytics);
     }
 
+    /* ================= ORDER CANCELLED ================= */
     @Override
     public void recordCancelledOrder(double amount) {
 
@@ -67,10 +70,6 @@ public class AnalyticsServiceImpl implements AnalyticsService {
 
         analytics.setCancelledOrders(
                 analytics.getCancelledOrders() + 1
-        );
-
-        analytics.setTotalRevenue(
-                analytics.getTotalRevenue() - amount
         );
 
         repository.save(analytics);
